@@ -1,55 +1,55 @@
-# Budget MCP · analisi di fine mese con Claude
+# Budget MCP · month-end analysis with Claude
 
-Server [Model Context Protocol](https://modelcontextprotocol.io) che collega la [Budget App](../budget-app/) a Claude. A fine mese basta chiedere "analisi di fine mese": Claude legge i numeri dal server e pubblica un report con giudizio, scostamenti, grafici e suggerimenti per il mese dopo.
+A [Model Context Protocol](https://modelcontextprotocol.io) server that connects the [Budget App](../budget-app/) to Claude. At month end you just ask for the "month-end analysis": Claude reads the numbers from the server and publishes a report with an assessment, variances, charts and suggestions for the next month.
 
-Il codice sta nella cartella dell'app, perché riusa la stessa logica:
-[`budget-app/mcp/server.ts`](../budget-app/mcp/server.ts) (server) · [`budget-app/src/domain/report.ts`](../budget-app/src/domain/report.ts) (calcoli, testati) · [`budget-app/src/data/load.ts`](../budget-app/src/data/load.ts) (lettura dati, condivisa con l'app).
+The code lives in the app folder because it reuses the same logic:
+[`budget-app/mcp/server.ts`](../budget-app/mcp/server.ts) (server) · [`budget-app/src/domain/report.ts`](../budget-app/src/domain/report.ts) (calculations, tested) · [`budget-app/src/data/load.ts`](../budget-app/src/data/load.ts) (data loading, shared with the app).
 
-## Perché un server MCP
+## Why an MCP server
 
-Un modello linguistico che riceve le transazioni grezze tende a sommare male, a confondere i segni e a reinventare le regole. Qui i ruoli sono divisi:
+A language model handed raw transactions tends to add up badly, mix up signs and reinvent the rules. Here the roles are split:
 
-- **Il server calcola.** Budget vs actual, scostamenti per voce, saldo, proiezioni e obiettivi escono dalle stesse funzioni testate che usa l'app, con le stesse regole (accantonamenti fuori dalle entrate, segno dato dalla categoria, mese chiuso o in corso).
-- **Claude interpreta e racconta.** Sceglie cosa mettere in evidenza, spiega le anomalie andando a vedere i movimenti, propone azioni e costruisce la pagina.
+- **The server calculates.** Budget vs actual, variance by line item, balance, projections and goals come from the same tested functions the app uses, with the same rules (set-asides excluded from income, sign given by the category, closed vs current month).
+- **Claude interprets and explains.** It picks what to highlight, explains anomalies by looking at the underlying transactions, suggests actions and builds the page.
 
 ```mermaid
 sequenceDiagram
-  actor U as Utente
+  actor U as User
   participant C as Claude
   participant S as budget-app MCP
   participant DB as Supabase (RLS)
-  U->>C: "analisi di fine mese"
+  U->>C: "month-end analysis"
   C->>S: coverage()
-  S->>DB: login come utente, lettura
-  S-->>C: oggi, ultimo mese chiuso, mesi con dati
+  S->>DB: sign in as the user, read
+  S-->>C: today, last closed month, months with data
   C->>S: month_report(2026, 11)
-  S-->>C: report calcolato (JSON)
-  C->>S: transactions(...) per spiegare uno sforamento
-  C-->>U: report pubblicato come pagina (artifact)
+  S-->>C: computed report (JSON)
+  C->>S: transactions(...) to explain an overspend
+  C-->>U: report published as a page (artifact)
 ```
 
-## Strumenti
+## Tools
 
-| Strumento | Input | Restituisce |
+| Tool | Input | Returns |
 |---|---|---|
-| `coverage` | — | data di oggi, ultimo mese chiuso, anni con budget, mesi con movimenti |
-| `month_report` | `year?`, `month?` (default: ultimo mese chiuso) | il report del mese, vedi sotto |
-| `transactions` | `from`, `to`, `search?` | movimenti leggibili (tipo, gruppo, categoria, voce, importo con segno, nota, ricorrente) |
-| `categories` | — | piano dei conti |
+| `coverage` | — | today's date, last closed month, years with a budget, months with transactions |
+| `month_report` | `year?`, `month?` (default: last closed month) | the month's report, see below |
+| `transactions` | `from`, `to`, `search?` | readable transactions (type, group, category, line item, signed amount, note, recurring flag) |
+| `categories` | — | chart of accounts |
 
-Tutti dichiarati `readOnlyHint`: il server non scrive nulla.
+All declared with `readOnlyHint`: the server never writes.
 
-### Cosa contiene `month_report`
+### What `month_report` contains
 
-- mese e da inizio anno: entrate, uscite, accantonato, saldo — budget, actual e scarto;
-- confronto con il mese prima (dicembre dell'anno prima per gennaio) e con lo stesso mese dell'anno prima;
-- categorie e voci con stato (spendibile, sforato, da accantonare…), voci **da sistemare** e quanto avanza per coprirle;
-- uscite fisse e variabili, spesa giorno per giorno e per giorno della settimana, le spese variabili più grandi;
-- serie mensili dell'anno (actual fino al mese, budget), uscite per categoria, chiusura stimata vs budget dell'anno;
-- obiettivi di risparmio, investimento e debito: saldo a fine mese, stima a fine anno, scarto dall'obiettivo;
-- controlli sui dati (codici sconosciuti, movimenti futuri).
+- month and year to date: income, expenses, set-asides, balance — budget, actual and variance;
+- comparison with the previous month (December of the prior year for January) and with the same month of the prior year;
+- categories and line items with a status (spendable, over budget, to set aside…), the line items **to fix**, and how much surplus is available to cover them;
+- fixed vs variable expenses, spending by day and by weekday, the largest variable expenses;
+- monthly series for the year (actuals up to the month, budget), expenses by category, year-end estimate vs annual budget;
+- savings, investment and debt goals: balance at month end, year-end estimate, gap to goal;
+- data checks (unknown codes, future-dated transactions).
 
-Esempio completo, generato con dati inventati: [docs/month_report.example.json](docs/month_report.example.json). Un estratto:
+Full example generated from made-up data: [docs/month_report.example.json](docs/month_report.example.json). Field names and labels are in Italian, like the app. An excerpt:
 
 ```json
 {
@@ -65,59 +65,59 @@ Esempio completo, generato con dati inventati: [docs/month_report.example.json](
 }
 ```
 
-Letto da Claude: *uscite sotto budget di 60 €, ma la voce Ristorante è sforata di 186 €; le altre voci lasciano 246 € di avanzo, quindi lo sforamento è coperto senza toccare i risparmi.*
+As Claude reads it: *expenses came in 60 € under budget, but Restaurants is 186 € over; the other line items leave 246 € of surplus, so the overspend is covered without touching savings.*
 
-## Il report di fine mese
+## The month-end report
 
-Le istruzioni per Claude sono in due forme, con lo stesso contenuto:
+The instructions for Claude come in two forms with the same content:
 
-- comando di Claude Code [`/fine-mese [anno] [mese]`](../budget-app/.claude/commands/fine-mese.md);
-- skill per Claude Desktop / Cowork [`fine-mese`](../budget-app/mcp/skill/fine-mese/SKILL.md), da caricare come zip.
+- Claude Code command [`/fine-mese [year] [month]`](../budget-app/.claude/commands/fine-mese.md);
+- Claude Desktop / Cowork skill [`fine-mese`](../budget-app/mcp/skill/fine-mese/SKILL.md), uploaded as a zip.
 
-Sezioni del report: in breve · numeri del mese · da sistemare · dove sono andati i soldi · ritmo · anno · obiettivi · per il mese prossimo. Regola fissa: Claude usa solo i numeri del report, senza ricalcolarli.
+Report sections: summary · the month in numbers · to fix · where the money went · pace · the year · goals · next month. One fixed rule: Claude uses only the report's numbers and never recalculates them. The report is written in Italian, like the app.
 
-## Sicurezza
+## Security
 
-- **Sola lettura**, nessuno strumento di scrittura.
-- **Entra come l'utente**, con email e password in un file locale ignorato da git: la Row Level Security del database resta attiva, quindi il server vede esattamente ciò che vede l'utente nell'app.
-- **Locale**: trasporto stdio, avviato da Claude sul proprio computer; nessuna porta aperta.
-- Log solo su stderr (stdout è riservato al protocollo).
+- **Read-only**, no write tools.
+- **Signs in as the user**, with email and password in a local file ignored by git: the database's Row Level Security stays on, so the server sees exactly what the user sees in the app.
+- **Local**: stdio transport, launched by Claude on the user's own machine; no open ports.
+- Logs go to stderr only (stdout is reserved for the protocol).
 
-## Installazione
+## Installation
 
 ```bash
 cd budget-app
 npm install
-cp .env.example .env.local                  # URL Supabase + publishable key
-cp .env.mcp.local.example .env.mcp.local    # email e password dell'app
-node mcp/smoke.mjs                          # prova: elenca gli strumenti e chiama coverage
+cp .env.example .env.local                  # Supabase URL + publishable key
+cp .env.mcp.local.example .env.mcp.local    # the app's email and password
+node mcp/smoke.mjs                          # check: lists the tools and calls coverage
 ```
 
-**Claude Code** — il server è già dichiarato in `budget-app/.mcp.json`: aprendo la cartella basta approvarlo (`/mcp` per lo stato).
+**Claude Code** — the server is already declared in `budget-app/.mcp.json`: open the folder and approve it (`/mcp` shows its status).
 
-**Claude Desktop / Cowork** — in Impostazioni → Sviluppatore → *Modifica configurazione*, aggiungere con percorsi assoluti:
+**Claude Desktop / Cowork** — in Settings → Developer → *Edit config*, add it with absolute paths:
 
 ```json
 {
   "mcpServers": {
     "budget-app": {
       "command": "C:\\Program Files\\nodejs\\node.exe",
-      "args": ["<percorso>\\budget-app\\node_modules\\tsx\\dist\\cli.mjs", "<percorso>\\budget-app\\mcp\\server.ts"]
+      "args": ["<path>\\budget-app\\node_modules\\tsx\\dist\\cli.mjs", "<path>\\budget-app\\mcp\\server.ts"]
     }
   }
 }
 ```
 
-poi riavviare Desktop e caricare la skill (Impostazioni → Capabilities → Skills).
+then restart Desktop and upload the skill (Settings → Capabilities → Skills).
 
-## Scelte tecniche
+## Technical choices
 
-- **SDK ufficiale** `@modelcontextprotocol/sdk`, `McpServer` + `StdioServerTransport`, schemi di input con zod.
-- **TypeScript senza build**: avvio con `tsx`, così il server importa direttamente i moduli di `src/domain/` dell'app.
-- **Cache di 60 secondi** sui dati: un report chiama più strumenti di fila, una sola lettura dal database.
-- **Tollerante allo schema**: se una migrazione non è stata eseguita (obiettivi, ricorrenti, rendimento), legge senza quelle colonne invece di fallire.
-- **Test**: `src/domain/report.test.ts` copre mese chiuso e in corso, mese precedente a cavallo d'anno, voci da sistemare, fisse/variabili, serie dell'anno e obiettivi.
+- **Official SDK** `@modelcontextprotocol/sdk`, `McpServer` + `StdioServerTransport`, input schemas with zod.
+- **TypeScript without a build step**: started with `tsx`, so the server imports the app's `src/domain/` modules directly.
+- **60-second data cache**: a report calls several tools in a row, with a single database read.
+- **Schema-tolerant**: if a migration has not been run (goals, recurring rules, return rate), it reads without those columns instead of failing.
+- **Tests**: `src/domain/report.test.ts` covers closed and current months, the previous month across a year boundary, line items to fix, fixed vs variable, the year's series and goals.
 
-## Prossimo passo
+## Next step
 
-Pubblicare il server come **connettore remoto** (Streamable HTTP su Cloudflare Workers, login OAuth) per usarlo anche da claude.ai e dall'app iPhone, senza installare nulla sul computer.
+Publish the server as a **remote connector** (Streamable HTTP on Cloudflare Workers, OAuth sign-in) so it can be used from claude.ai and the iPhone app as well, with nothing to install on the computer.

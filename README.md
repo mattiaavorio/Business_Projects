@@ -1,19 +1,19 @@
 # Business Projects
 
-Progetti personali tra finanza, dati e prodotto: strumenti costruiti per un problema reale, usati ogni giorno, con il codice e le scelte che li reggono.
+Personal projects at the intersection of finance, data and product: tools built for a real problem, used every day, together with the code and the decisions behind them.
 
-| Progetto | Cosa risolve | Stack |
+| Project | What it solves | Stack |
 |---|---|---|
-| [**Budget App**](budget-app/) | Sostituisce il file Excel del budget personale: spese inserite dal telefono in pochi secondi, budget annuale, scostamenti per voce, obiettivi di risparmio e debito. Web app installabile, funziona anche offline. | React · TypeScript · Supabase · Cloudflare |
-| [**Budget MCP**](budget-mcp/) | Porta i dati dell'app dentro Claude: un server MCP in sola lettura restituisce l'analisi del mese già calcolata, e Claude la trasforma in un report con grafici a ogni fine mese. | Model Context Protocol · Node · TypeScript |
+| [**Budget App**](budget-app/) | Replaces a personal budgeting spreadsheet: expenses logged from the phone in seconds, yearly budget, variance by line item, savings and debt goals. Installable web app that also works offline. | React · TypeScript · Supabase · Cloudflare |
+| [**Budget MCP**](budget-mcp/) | Brings the app's data into Claude: a read-only MCP server returns the month's analysis already computed, and Claude turns it into a report with charts at every month end. | Model Context Protocol · Node · TypeScript |
 
 <p align="center">
-  <img src="budget-app/docs/screenshots/home-desktop.png" width="62%" alt="Budget App, Home su desktop">
-  <img src="budget-app/docs/screenshots/spesa-rapida-iphone.png" width="22%" alt="Budget App, spesa rapida su iPhone">
+  <img src="budget-app/docs/screenshots/home-desktop.png" width="62%" alt="Budget App, desktop home">
+  <img src="budget-app/docs/screenshots/spesa-rapida-iphone.png" width="22%" alt="Budget App, quick expense on iPhone">
 </p>
 
-## Il filo comune
+## Common thread
 
-- **Prima i numeri, poi l'interfaccia.** Le regole di calcolo stanno in moduli puri e testati; le schermate e il server MCP le usano, non le riscrivono.
-- **Costo zero.** Piani gratuiti di Supabase e Cloudflare, niente servizi a pagamento.
-- **Dati personali fuori dal codice.** Le immagini e gli esempi usano dati inventati; l'accesso ai dati reali passa dalla Row Level Security del database.
+- **Numbers first, interface second.** Calculation rules live in pure, tested modules; the screens and the MCP server use them instead of re-implementing them.
+- **Zero cost.** Free tiers of Supabase and Cloudflare, no paid services.
+- **Personal data stays out of the code.** Screenshots and examples use made-up data; access to real data goes through the database's Row Level Security.

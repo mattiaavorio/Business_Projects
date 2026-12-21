@@ -1,70 +1,70 @@
 # Budget App
 
-Web app per il budget personale, nata per sostituire un file Excel usato per anni. Si installa sulla Home dell'iPhone come un'app, si usa anche dal PC, e risponde a tre domande: **quanto ho speso oggi, come sta andando il mese rispetto al budget, dove arrivo a fine anno con risparmi e debiti.**
+Personal budgeting web app, built to replace a spreadsheet used for years. It installs on the iPhone home screen like a native app, works from a desktop browser too, and answers three questions: **how much did I spend today, how is the month going against the budget, and where will my savings and debts be at year end.**
 
 <p align="center">
-  <img src="docs/screenshots/home-iphone.png" width="24%" alt="Home su iPhone">
-  <img src="docs/screenshots/spesa-rapida-iphone.png" width="24%" alt="Spesa rapida">
-  <img src="docs/screenshots/per-voce-iphone.png" width="24%" alt="Spese per voce">
+  <img src="docs/screenshots/home-iphone.png" width="24%" alt="Home on iPhone">
+  <img src="docs/screenshots/spesa-rapida-iphone.png" width="24%" alt="Quick expense">
+  <img src="docs/screenshots/per-voce-iphone.png" width="24%" alt="Expenses by line item">
 </p>
 
-> Tutte le immagini usano dati inventati (`src/preview.tsx`).
+> All screenshots use made-up data (`src/preview.tsx`). The interface is in Italian, the app's working language.
 
-## Il problema
+## The problem
 
-L'Excel funzionava per pianificare, non per registrare: le spese si accumulavano sul telefono e venivano inserite a fine mese, quando ormai non servivano più a decidere nulla. Serviva uno strumento che rendesse l'inserimento immediato e il confronto con il budget sempre visibile, **mantenendo il modello di pianificazione dell'Excel** (stesse categorie, stessi conti, import ed export compatibili).
+The spreadsheet worked for planning, not for tracking: expenses piled up on the phone and were entered at month end, when they could no longer inform any decision. The goal was a tool that makes logging instant and keeps the comparison with the budget always in sight, **while keeping the spreadsheet's planning model** (same categories, same accounts, compatible import and export).
 
-## Cosa fa
+## What it does
 
-| Area | Funzioni |
+| Area | Features |
 |---|---|
-| **Home** | Speso oggi vs budget giornaliero, "avanzo che cresce" nel mese con proiezione, daily log settimanale, obiettivi in evidenza, analisi per periodo (mese, trimestre, da inizio anno, anno, personalizzato) |
-| **Spese** | Inserimento in due tocchi (importo → categoria recente), movimenti per giorno, scorri per eliminare con annulla, vista **Per voce** con residuo e "da sistemare", spese **ricorrenti** che si registrano da sole |
-| **Budget** | Griglia anno × mese × voce, nuove categorie, copia da anno precedente, valori negativi ammessi (conguagli) |
-| **Target** | Risparmio, investimenti e debiti: saldo di partenza, versamenti, rendimento capitalizzato mese per mese, stima a fine anno vs obiettivo |
-| **Dati** | Import/export Excel (formato verticale proprio + formato storico), backup JSON e ripristino idempotente, reset con conferma |
-| **Offline** | Copia locale dei dati e coda delle spese inserite senza rete, inviate al ritorno della connessione senza doppioni |
+| **Home** | Spent today vs daily budget, month-to-date "growing surplus" with projection, weekly daily log, goals at a glance, period analysis (month, quarter, year to date, full year, custom) |
+| **Expenses** | Two-tap entry (amount → recent category), movements grouped by day, swipe to delete with undo, **by line item** view with remaining budget and "to fix" list, **recurring** expenses that post themselves |
+| **Budget** | Year × month × line item grid, new categories, copy from the previous year, negative values allowed (true-ups) |
+| **Targets** | Savings, investments and debts: opening balance, contributions, monthly compounded return, year-end estimate vs goal |
+| **Data** | Excel import/export (own long format + legacy format), JSON backup with idempotent restore, reset with confirmation |
+| **Offline** | Local copy of the data and a queue for expenses entered without a connection, sent when back online with no duplicates |
 
 <p align="center">
-  <img src="docs/screenshots/target-desktop.png" width="48%" alt="Target">
+  <img src="docs/screenshots/target-desktop.png" width="48%" alt="Targets">
   <img src="docs/screenshots/budget-desktop.png" width="48%" alt="Budget">
 </p>
 
-## Scelte di progetto
+## Design decisions
 
-- **Logica separata e testata.** Tutto ciò che è un calcolo (matrici budget/actual/forecast, scostamenti, saldo, proiezioni, ricorrenze, coda offline, import Excel) sta in `src/domain/`, funzioni pure con 84 test. Le schermate formattano e basta. Lo stesso codice alimenta il [server MCP](../budget-mcp/).
-- **Regole di business esplicite.** Gli importi sono sempre positivi e il segno lo dà la categoria. Risparmio e Investimenti non sono entrate ma *accantonamenti*: escono dallo stipendio, quindi il saldo è `entrate reali − accantonato − uscite`. Dettagli in [docs/architettura.md](docs/architettura.md).
-- **Sicurezza nel database.** Ogni riga ha `user_id = auth.uid()` e la Row Level Security di Postgres filtra tutto lato server: la chiave nel client è pubblica per design, e le registrazioni sono chiuse.
-- **Costo zero.** Supabase (Postgres + Auth) e Cloudflare Workers sul piano gratuito; nessuna libreria di grafici (SVG scritti a mano), nessun backend proprio.
-- **Inserimento come priorità.** La spesa rapida è raggiungibile da ogni schermata e dalla scorciatoia dell'icona (`?add=1`); le categorie usate di recente vengono prima.
-- **Idempotenza ovunque serva.** Ricorrenze con vincolo `unique(rule_id, date)`, coda offline con id generato sul telefono e upsert, ripristino del backup con upsert: due dispositivi aperti insieme non creano doppioni.
+- **Logic separated and tested.** Everything that is a calculation (budget/actual/forecast matrices, variance, balance, projections, recurrences, offline queue, Excel import) lives in `src/domain/` as pure functions covered by 84 tests. Screens only format. The same code powers the [MCP server](../budget-mcp/).
+- **Explicit business rules.** Amounts are always positive; the category gives the sign. Savings and investments are not income but *set-asides*: they come out of the salary, so the balance is `real income − set-asides − expenses`. Details in [docs/architecture.md](docs/architecture.md).
+- **Security in the database.** Every row has `user_id = auth.uid()` and Postgres Row Level Security filters everything server-side: the client key is public by design, and sign-ups are closed.
+- **Zero cost.** Supabase (Postgres + Auth) and Cloudflare Workers on free tiers; no charting library (hand-written SVG), no custom backend.
+- **Entry speed first.** Quick add is one tap away from every screen and from the home-screen icon shortcut (`?add=1`); recently used categories come first.
+- **Idempotent where it matters.** Recurrences with a `unique(rule_id, date)` constraint, offline queue with ids generated on the phone and upserts, backup restore with upserts: two devices open at the same time never create duplicates.
 
 ## Stack
 
-Vite · React 19 · TypeScript · Tailwind CSS 4 · shadcn/ui · Supabase (Postgres, Auth, RLS) · Cloudflare Workers (static assets) · Vitest · SheetJS · PWA con service worker.
+Vite · React 19 · TypeScript · Tailwind CSS 4 · shadcn/ui · Supabase (Postgres, Auth, RLS) · Cloudflare Workers (static assets) · Vitest · SheetJS · PWA with service worker.
 
-## Struttura
+## Structure
 
 ```
-src/domain/        logica pura e testata (budget, daily, recurring, offline, backup, excel, report)
-src/data/          unico accesso a Supabase (repo.ts, load.ts), cache locale e coda offline
-src/pages/         schermate: Home, Spese, Budget, Target, Dati, Login
-src/components/    grafici SVG, spesa rapida, vista per voce, movimento
-supabase/migrations/  schema SQL con Row Level Security
-mcp/               server MCP per l'analisi di fine mese (vedi ../budget-mcp)
-public/            manifest PWA, service worker, icone e splash iPhone
+src/domain/           pure, tested logic (budget, daily, recurring, offline, backup, excel, report)
+src/data/             single access point to Supabase (repo.ts, load.ts), local cache and offline queue
+src/pages/            screens: Home, Expenses, Budget, Targets, Data, Login
+src/components/       SVG charts, quick add, by-line-item view, motion
+supabase/migrations/  SQL schema with Row Level Security
+mcp/                  MCP server for the month-end analysis (see ../budget-mcp)
+public/               PWA manifest, service worker, iPhone icons and splash screens
 ```
 
-## Avvio in locale
+## Running locally
 
 ```bash
-cp .env.example .env.local      # URL del progetto Supabase + publishable key
+cp .env.example .env.local      # Supabase project URL + publishable key
 npm install
 npm run dev                     # app: http://localhost:5173
-                                # anteprima con dati finti, senza login: /preview.html
-npm test                        # 84 test sulla logica
+                                # preview with made-up data, no login: /preview.html
+npm test                        # 84 tests on the logic
 ```
 
-Database: eseguire in ordine i file di `supabase/migrations/` nel SQL Editor di Supabase, creare l'utente e chiudere le registrazioni.
+Database: run the files in `supabase/migrations/` in order in the Supabase SQL Editor, create the user and close sign-ups.
 
-Deploy: Cloudflare Workers collegato alla repo, build `npm test && npm run build`, deploy `npx wrangler deploy` (`wrangler.jsonc`); le variabili `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` vanno tra quelle di build.
+Deploy: Cloudflare Workers connected to the repository, build `npm test && npm run build`, deploy `npx wrangler deploy` (`wrangler.jsonc`); `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` must be build-time variables.

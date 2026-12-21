@@ -1,32 +1,34 @@
-# Server MCP · analisi di fine mese
+# MCP server · month-end analysis
 
-Server MCP locale (stdio) e **solo lettura**: entra su Supabase come l'utente dell'app (la RLS resta attiva)
-e restituisce i numeri già calcolati da `src/domain/report.ts` (testato), così l'analisi usa le stesse regole dell'app.
+Local (stdio), **read-only** MCP server: it signs in to Supabase as the app's user (RLS stays on)
+and returns numbers already computed by `src/domain/report.ts` (tested), so the analysis follows the app's own rules.
+Overview and design notes: [../../budget-mcp](../../budget-mcp/).
 
-## Configurazione (una volta)
-1. `.env.local` c'è già (URL + publishable key).
-2. Copia `.env.mcp.local.example` in `.env.mcp.local` e scrivi email e password dell'app. Il file è ignorato da git (`*.local`).
-3. Riapri Claude Code nella cartella del progetto e approva il server `budget-app` (è in `.mcp.json`). `/mcp` mostra se è connesso.
+## Setup (once)
+1. Create `.env.local` from `.env.example` (Supabase URL + publishable key).
+2. Copy `.env.mcp.local.example` to `.env.mcp.local` and fill in the app's email and password. The file is ignored by git (`*.local`).
+3. Open Claude Code in the project folder and approve the `budget-app` server (declared in `.mcp.json`). `/mcp` shows whether it is connected.
 
-Prova senza Claude: `node mcp/smoke.mjs` (elenca gli strumenti e chiama `coverage`).
+Check without Claude: `node mcp/smoke.mjs` (lists the tools and calls `coverage`).
+Example output from made-up data: `node node_modules/tsx/dist/cli.mjs mcp/example.ts`.
 
-## Strumenti
-| Nome | Cosa restituisce |
+## Tools
+| Name | Returns |
 |---|---|
-| `coverage` | oggi, ultimo mese chiuso, anni con budget e mesi con movimenti |
-| `month_report` | analisi del mese (default: ultimo chiuso): budget vs actual mese e YTD, mese prima / anno prima, scostamenti per voce, da sistemare, fisse/variabili, spese per giorno, top spese, serie dell'anno, chiusura stimata, obiettivi |
-| `transactions` | movimenti di un periodo, con ricerca |
-| `categories` | piano dei conti |
+| `coverage` | today, last closed month, years with a budget and months with transactions |
+| `month_report` | the month's analysis (default: last closed month): budget vs actual for the month and YTD, previous month / prior year, variance by line item, items to fix, fixed vs variable, spending by day, top expenses, the year's series, year-end estimate, goals |
+| `transactions` | transactions in a period, with search |
+| `categories` | chart of accounts |
 
-## Uso
-`/fine-mese` (oppure `/fine-mese 2027 1`) in Claude Code: legge il report e pubblica un artifact privato con l'analisi.
+## Usage
+`/fine-mese` (or `/fine-mese 2027 1`) in Claude Code: reads the report and publishes a private artifact with the analysis.
 
-## Claude Desktop (anche Cowork)
-- Server: in `claude_desktop_config.json`, quello che apre Impostazioni → Sviluppatore → "Modifica configurazione"
-  , voce `budget-app` con percorsi assoluti:
-  `"command": "C:\\Program Files\\nodejs\\node.exe"`, `"args": ["C:\\dev\\Budget-APP\\node_modules\\tsx\\dist\\cli.mjs", "C:\\dev\\Budget-APP\\mcp\\server.ts"]`.
-  Dopo una modifica: chiudere Claude Desktop dalla tray (non solo la finestra) e riaprirlo.
-- Skill: sorgente in `mcp/skill/fine-mese/SKILL.md`. Pacchetto da caricare (Impostazioni → Capabilities → Skills → Upload):
-  `mcp/fine-mese.zip`, si rigenera con
+## Claude Desktop (including Cowork)
+- Server: in `claude_desktop_config.json`, the file opened by Settings → Developer → "Edit config",
+  add a `budget-app` entry with absolute paths:
+  `"command": "C:\\Program Files\\nodejs\\node.exe"`, `"args": ["<path>\\budget-app\\node_modules\\tsx\\dist\\cli.mjs", "<path>\\budget-app\\mcp\\server.ts"]`.
+  After a change, quit Claude Desktop from the system tray (not just the window) and reopen it.
+- Skill: source in `mcp/skill/fine-mese/SKILL.md`. Package to upload (Settings → Capabilities → Skills → Upload):
+  `mcp/fine-mese.zip`, rebuilt with
   `python -c "import zipfile; zipfile.ZipFile('mcp/fine-mese.zip','w').write('mcp/skill/fine-mese/SKILL.md','fine-mese/SKILL.md')"`.
-- In Desktop/Cowork basta scrivere "analisi di fine mese" (o "fine mese di gennaio 2027").
+- In Desktop/Cowork just write "analisi di fine mese" (or "fine mese di gennaio 2027").
