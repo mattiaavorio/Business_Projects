@@ -1,0 +1,39 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Dati personali: mai nella repo (è pubblica)
+*.xlsx
+*.xls
+.env
+
+# Backup dati personali
+budget-backup-*.json
+
+# Skill installate in locale (non fanno parte dell'app)
+.claude/skills/
+skills-lock.json
+
+# Pacchetto skill da caricare in Claude Desktop (si rigenera da mcp/skill)
+mcp/fine-mese.zip

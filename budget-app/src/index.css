@@ -1,0 +1,414 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter/opsz.css";
+
+/* Dark mode: <html data-theme="dark|light"> impostato da src/lib/theme.ts (automatico = segue il dispositivo) */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-primary-text: var(--primary-text);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    /* semantici del budget */
+    --color-income: var(--income);
+    --color-expense: var(--expense);
+    --color-warning: var(--warning);
+    /* grafici: actual = viola, budget = grigio di riferimento; tooltip */
+    --color-series-actual: var(--s-actual);
+    --color-series-budget: var(--s-budget);
+    --color-grid: var(--grid);
+    --color-tip: var(--tip-bg);
+    --color-tip-foreground: var(--tip-fg);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Scala tipografica: niente sotto i 13px (text-xs = 13px), testi da leggere 15-16px */
+@theme {
+    --text-xs: 0.8125rem;
+    --text-xs--line-height: 1.125rem;
+    --ease-ui: cubic-bezier(.2, .8, .2, 1);
+    --ease-enter: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Palette del brand + stile Bilance (grigi morbidi, angoli ampi).
+   Chiaro: bianco + neutri, viola base come azione, viola light come supporto. Arancio mai su chiaro.
+   Scuro: Neutral 900 come fondo; il viola medio è ammesso solo su Neutral 900.
+   Gradiente: solo viola base → viola scuro, solo sugli h1. */
+:root {
+    color-scheme: light;
+    --background: #ffffff;
+    --foreground: #19181a;
+    --card: #fafafa;
+    --card-foreground: #19181a;
+    --popover: #ffffff;
+    --popover-foreground: #19181a;
+    --primary: #7700fe;
+    --primary-text: #7700fe;
+    --primary-foreground: #ffffff;
+    --secondary: #f8f2ff;
+    --secondary-foreground: #7700fe;
+    --muted: #f2f2f3;
+    --muted-foreground: #4f4d52;
+    --accent: #f8f2ff;
+    --accent-foreground: #7700fe;
+    --destructive: #c7311b;
+    --border: #e6e5e8;
+    --input: #d3d2d6;
+    --ring: #9d65ec;
+    --income: #1f7a3d;
+    --expense: #c7311b;
+    --warning: #c7311b;
+    --chart-1: #7700fe;
+    --chart-2: #341f4d;
+    --chart-3: #9d65ec;
+    --chart-4: #979699;
+    --chart-5: #d8c3fa;
+    --h1-bg: linear-gradient(90deg, #7700fe, #341f4d);
+    --s-actual: #7700fe;
+    --s-budget: #979699;
+    --grid: #ecebee;
+    --tip-bg: #19181a;
+    --tip-fg: #fafafa;
+    --radius: 0.875rem;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --background: #19181a;
+    --foreground: #fafafa;
+    --card: #232124;
+    --card-foreground: #fafafa;
+    --popover: #232124;
+    --popover-foreground: #fafafa;
+    --primary: #7700fe;
+    --primary-text: #9d65ec;
+    --primary-foreground: #ffffff;
+    --secondary: #341f4d;
+    --secondary-foreground: #ffffff;
+    --muted: #2b292d;
+    --muted-foreground: #a7a6aa;
+    --accent: #341f4d;
+    --accent-foreground: #ffffff;
+    --destructive: #ff6a52;
+    --border: rgba(250, 250, 250, 0.1);
+    --input: rgba(250, 250, 250, 0.2);
+    --ring: #9d65ec;
+    --income: #4cc572;
+    --expense: #ff6a52;
+    --warning: #ff6a52;
+    --chart-1: #9d65ec;
+    --chart-2: #7700fe;
+    --chart-3: #f8f2ff;
+    --chart-4: #979699;
+    --chart-5: #575559;
+    --h1-bg: linear-gradient(90deg, #fafafa, #fafafa);
+    --s-actual: #9d65ec;
+    --s-budget: #979699;
+    --grid: rgba(250, 250, 250, 0.08);
+    --tip-bg: #fafafa;
+    --tip-fg: #19181a;
+}
+
+/* Superfici (guida "no AI slop"): il vetro è una spezia.
+   - .dock: la navigazione, vetro viola scuro con due macchie viola dentro e la lente (.lens) sulla voce scelta.
+   - .pane: le schede, quasi piene (80%) senza sfocatura e senza riflessi interni: si leggono bene e scorrono leggere.
+   - .panel-dark: l'unico momento forte (Speso oggi, login): quasi nero con un alone viola in un angolo.
+   - .glass-dark: avvisi e toast. I filtri sono piatti (.flat).
+   Raggi per gerarchia: pannello 32px, scheda 20px, campi 12px, pillole tonde.
+   Sotto, sfondo lavanda fisso con macchie viola ferme (niente animazioni dietro il vetro).
+   Con "Riduci trasparenza" o senza backdrop-filter tutto torna pieno. */
+:root {
+    --lav: #f5eefd;
+    --ink: #1c1b1d;
+    --pane: rgb(255 255 255 / .9);
+    --pane-edge: rgb(52 31 77 / .08);
+    --pane-shadow: 0 18px 40px -22px rgb(52 31 77 / .35);
+    --flat: rgb(255 255 255 / .7);
+    --flat-edge: rgb(25 24 26 / .1);
+    --panel-edge: rgb(255 255 255 / .06);
+    --dock-edge: rgb(255 255 255 / .1);
+    --blob-1: rgb(119 0 254 / .14);
+    --blob-2: rgb(157 101 236 / .16);
+    --blob-3: rgb(52 31 77 / .07);
+    --page: var(--lav);
+    --glass-strong: rgb(255 255 255 / .86);
+    --glass-edge: rgb(255 255 255 / .75);
+}
+:root[data-theme="dark"] {
+    --pane: rgb(38 36 40 / .9);
+    --pane-edge: rgb(255 255 255 / .09);
+    --pane-shadow: 0 18px 40px -22px rgb(0 0 0 / .6);
+    --flat: rgb(255 255 255 / .05);
+    --flat-edge: rgb(255 255 255 / .12);
+    /* in scuro il pannello quasi nero e il fondo si somigliano: bordo viola sottile per distinguerli */
+    --panel-edge: rgb(157 101 236 / .35);
+    --dock-edge: rgb(157 101 236 / .35);
+    --blob-1: rgb(119 0 254 / .28);
+    --blob-2: rgb(157 101 236 / .14);
+    --blob-3: rgb(52 31 77 / .5);
+    --page: #19181a;
+    --glass-strong: rgb(35 33 36 / .9);
+    --glass-edge: rgb(255 255 255 / .12);
+}
+
+@layer components {
+  .pane {
+    background: var(--pane);
+    border: 1px solid var(--pane-edge);
+    box-shadow: var(--pane-shadow);
+  }
+  .flat {
+    background: var(--flat);
+    border: 1px solid var(--flat-edge);
+    box-shadow: 0 1px 2px rgb(25 24 26 / .05);
+  }
+  .panel-dark {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #fafafa;
+    background: radial-gradient(90% 80% at 100% 0%, rgb(119 0 254 / .5), transparent 60%), var(--ink);
+    border: 1px solid var(--panel-edge);
+    box-shadow: 0 24px 48px -28px rgb(52 31 77 / .7);
+  }
+  /* secondo pannello scuro (Obiettivi): viola profondo con un alone viola base in basso a sinistra */
+  .panel-deep {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #fff;
+    background: radial-gradient(80% 90% at 0% 100%, rgb(119 0 254 / .55), transparent 60%), radial-gradient(50% 60% at 100% 0%, rgb(119 0 254 / .25), transparent 70%), #341f4d;
+    border: 1px solid rgb(255 255 255 / .08);
+    box-shadow: 0 30px 60px -30px rgb(52 31 77 / .8);
+  }
+  /* tessera in rilievo sul pannello: vetro chiaro su scuro, luce in alto, ombra profonda; si inclina (--rx/--ry) con il riflesso al puntatore */
+  .tile {
+    position: relative;
+    background: linear-gradient(180deg, rgb(255 255 255 / .11), rgb(255 255 255 / .03));
+    border: 1px solid rgb(255 255 255 / .14);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .2), 0 24px 40px -20px rgb(0 0 0 / .6), 0 2px 6px rgb(0 0 0 / .2);
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transform-style: preserve-3d;
+    transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .3s;
+  }
+  .tile::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgb(255 255 255 / .18), transparent 55%);
+  }
+  .tile:hover { transition-duration: .12s, .3s; box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 36px 50px -22px rgb(0 0 0 / .7), 0 2px 6px rgb(0 0 0 / .2); }
+  .tile:hover::after { opacity: 1; }
+  .ring-draw { transition: stroke-dasharray 1.1s cubic-bezier(.22, 1, .36, 1); }
+  @media (prefers-reduced-motion: reduce) { .tile, .ring-draw { transition: none; transform: none; } }
+
+  .glass-strong {
+    background: var(--glass-strong);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid var(--glass-edge);
+    box-shadow: 0 18px 40px -22px rgb(52 31 77 / .45);
+  }
+  .glass-dark {
+    color: #fafafa;
+    background: rgb(28 27 29 / .85);
+    -webkit-backdrop-filter: blur(30px);
+    backdrop-filter: blur(30px);
+    border: 1px solid rgb(255 255 255 / .1);
+    box-shadow: 0 18px 40px -18px rgb(0 0 0 / .5);
+  }
+  .dock {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #fff;
+    background: rgb(52 31 77 / .92);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid var(--dock-edge);
+    box-shadow: 0 18px 40px -18px rgb(52 31 77 / .65);
+  }
+  /* due macchie viola lente dentro il dock (sopra il vetro, non dietro) */
+  .dock-blob {
+    position: absolute; z-index: -1; pointer-events: none;
+    width: 140px; height: 140px; border-radius: 9999px; filter: blur(34px);
+    background: rgb(119 0 254 / .55);
+    animation: dock-drift 16s ease-in-out infinite alternate;
+  }
+  .dock-blob + .dock-blob { background: rgb(157 101 236 / .35); animation-duration: 22s; animation-direction: alternate-reverse; }
+  @keyframes dock-drift { from { transform: translate(-30%, -40%); } to { transform: translate(260%, 10%); } }
+  /* lente: pillola chiara che schiarisce ciò che ha sotto, scorre con un piccolo rimbalzo */
+  .lens {
+    position: absolute; z-index: 0; pointer-events: none;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgb(255 255 255 / .26), rgb(255 255 255 / .08));
+    -webkit-backdrop-filter: blur(3px) saturate(130%) brightness(1.2);
+    backdrop-filter: blur(3px) saturate(130%) brightness(1.2);
+    border: 1px solid rgb(255 255 255 / .45);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .75), 0 6px 18px -6px rgb(25 24 26 / .45);
+    transition: transform .55s cubic-bezier(.3, 1.25, .4, 1);
+  }
+  /* pillola piena che scorre sotto il segmento scelto (filtri) */
+  .slide-pill { transition: transform .45s cubic-bezier(.3, 1.25, .4, 1); }
+  /* eyebrow: piccola, maiuscola, viola */
+  .eyebrow { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--primary-text); }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-strong { background: var(--card); }
+    .dock { background: #341f4d; }
+    .glass-dark { background: var(--ink); }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass-strong, .dock, .glass-dark, .lens, .pane, .flat { -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .glass-strong, .pane, .flat { background: var(--card); }
+    .dock { background: #341f4d; }
+    .glass-dark { background: var(--ink); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dock-blob { animation: none; }
+    .lens, .slide-pill { transition: none; }
+  }
+}
+
+/* Micro-interazioni (un solo sistema, solo transform/opacity/colori):
+   bottone: hover sale di 1px (solo puntatore fine), pressione scende di 1px e scala .985; 150ms in, 120ms out, 90ms pressione.
+   Riga/scheda cliccabile: sale di 2px. Indicatore dei selettori: scorre in 240ms. Sotto "Riduci movimento" tutto fermo. */
+@layer components {
+  .m-press {
+    transition: transform 120ms var(--ease-ui), background-color 150ms var(--ease-ui), border-color 150ms var(--ease-ui), color 150ms var(--ease-ui), box-shadow 150ms var(--ease-ui);
+  }
+  .m-press:active:not(:disabled) { transform: translateY(1px) scale(.985); transition-duration: 90ms; }
+  .m-lift { transition: transform 180ms var(--ease-ui), border-color 180ms var(--ease-ui), box-shadow 180ms var(--ease-ui); }
+  @media (hover: hover) and (pointer: fine) {
+    .m-press:hover:not(:disabled):not(:active) { transform: translateY(-1px); transition-duration: 150ms; }
+    .m-lift:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgb(25 24 26 / .08); }
+  }
+  .m-slide { transition: transform 240ms var(--ease-ui), width 0s; }
+  .m-sheet { animation: m-sheet-in 240ms var(--ease-enter); }
+  .m-fade { animation: m-fade-in 200ms var(--ease-ui); }
+  @keyframes m-sheet-in { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes m-fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .m-press, .m-lift, .m-slide { transition: none !important; transform: none !important; }
+    .m-sheet, .m-fade { animation: none !important; }
+  }
+  /* file e checkbox: stesso aspetto del bottone secondario e del colore d'azione */
+  input[type="file"] { font-size: 15px; color: var(--muted-foreground); max-width: 100%; }
+  input[type="file"]::file-selector-button {
+    height: 44px; margin-right: 12px; padding: 0 18px; border: 1px solid var(--input); border-radius: 12px;
+    background: var(--background); color: var(--foreground); font: inherit; font-weight: 600; cursor: pointer;
+    transition: background-color 150ms var(--ease-ui), border-color 150ms var(--ease-ui);
+  }
+  input[type="file"]::file-selector-button:hover { background: var(--muted); }
+  input[type="checkbox"] { accent-color: var(--primary); width: 18px; height: 18px; }
+  /* focus: anello di 2px nel colore dell'azione, staccato di 2px, nessuna transizione */
+  :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply text-foreground antialiased;
+    background: var(--page);
+    }
+  /* sfondo fisso con sfumature (elemento a parte: background-attachment fixed su iPhone non regge) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 45% at 8% 0%, var(--blob-1), transparent 70%),
+      radial-gradient(50% 40% at 100% 30%, var(--blob-2), transparent 70%),
+      radial-gradient(70% 50% at 30% 100%, var(--blob-3), transparent 70%),
+      var(--page);
+    }
+  html {
+    @apply font-sans;
+    font-optical-sizing: auto;
+    -webkit-tap-highlight-color: transparent;
+    }
+  [hidden] { display: none !important; }
+  h1 {
+    width: fit-content;
+    background: var(--h1-bg);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    }
+}
+
+/* Movimento (round 7): tutto con transform/opacity, fermo con "Riduci movimento".
+   - .aurora: luci sfocate che si spostano piano nei pannelli scuri (al posto della pioggia di cifre).
+   - .m-rise: ingresso dal basso (righe in sequenza con animation-delay), .m-page: ingresso della pagina al cambio di sezione.
+   - .bar-grow / .chart-grow / .chart-draw: barre che crescono, linee che si disegnano.
+   - .reveal: le schede compaiono salendo mentre scorri (animazioni legate allo scroll, nessuno script; dove il browser
+     non le supporta restano semplicemente ferme e visibili). */
+@layer components {
+  .aurora { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .aurora i { position: absolute; border-radius: 9999px; filter: blur(48px); will-change: transform; animation: aurora-a 22s ease-in-out infinite alternate; }
+  .aurora i:nth-child(1) { width: 55%; aspect-ratio: 1; right: -12%; top: -45%; background: rgb(119 0 254 / .55); }
+  .aurora i:nth-child(2) { width: 38%; aspect-ratio: 1; right: 22%; bottom: -55%; background: rgb(157 101 236 / .35); animation-name: aurora-b; animation-duration: 28s; }
+  .aurora i:nth-child(3) { width: 26%; aspect-ratio: 1; left: 30%; top: -30%; background: rgb(119 0 254 / .25); animation-name: aurora-c; animation-duration: 34s; }
+  /* sul viola scuro niente viola medio: viola base e un filo di lavanda */
+  .aurora-deep i:nth-child(1) { right: auto; left: -15%; top: auto; bottom: -50%; background: rgb(119 0 254 / .6); }
+  .aurora-deep i:nth-child(2) { background: rgb(248 242 255 / .1); }
+  @keyframes aurora-a { from { transform: translate(0, 0) scale(1); } to { transform: translate(-35%, 25%) scale(1.15); } }
+  @keyframes aurora-b { from { transform: translate(0, 0) scale(1.1); } to { transform: translate(40%, -30%) scale(.9); } }
+  @keyframes aurora-c { from { transform: translate(0, 0); } to { transform: translate(-60%, 40%); } }
+
+  .m-rise { animation: m-rise .5s var(--ease-enter) backwards; }
+  /* backwards, non both: finita l'animazione non resta nessun transform (altrimenti gli elementi fissi dentro si spostano) */
+  .m-page { animation: m-rise .45s var(--ease-enter) backwards; }
+  @keyframes m-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  .bar-grow { transform-origin: left center; animation: bar-grow .9s var(--ease-enter) both; }
+  @keyframes bar-grow { from { transform: scaleX(0); } }
+  .chart-grow { transform-box: fill-box; transform-origin: center bottom; animation: chart-grow .7s var(--ease-enter) both; }
+  @keyframes chart-grow { from { transform: scaleY(0); } }
+  .chart-draw { stroke-dasharray: 1; animation: chart-draw 1.2s var(--ease-enter) both; }
+  @keyframes chart-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+  @supports (animation-timeline: view()) {
+    .reveal { animation: reveal linear backwards; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(28px) scale(.985); } to { opacity: 1; transform: none; } }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aurora i, .m-rise, .m-page, .bar-grow, .chart-grow, .chart-draw, .reveal { animation: none !important; }
+  }
+}

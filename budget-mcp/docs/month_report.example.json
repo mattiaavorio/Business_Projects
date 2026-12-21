@@ -1,0 +1,611 @@
+{
+  "year": 2026,
+  "month": 11,
+  "monthLabel": "Nov",
+  "days": 30,
+  "closed": true,
+  "elapsed": 30,
+  "movements": 21,
+  "month_": {
+    "budget": {
+      "entrate": 2800,
+      "uscite": 1630,
+      "saldo": 470,
+      "accantonato": 700
+    },
+    "actual": {
+      "entrate": 2800,
+      "uscite": 1569.81,
+      "saldo": 530.19,
+      "accantonato": 700
+    },
+    "delta": {
+      "entrate": 0,
+      "uscite": -60.19,
+      "saldo": 60.19,
+      "accantonato": 0
+    }
+  },
+  "ytd": {
+    "budget": {
+      "entrate": 30800,
+      "uscite": 17930,
+      "saldo": 5170,
+      "accantonato": 7700
+    },
+    "actual": {
+      "entrate": 30800,
+      "uscite": 18737.53,
+      "saldo": 4362.47,
+      "accantonato": 7700
+    },
+    "delta": {
+      "entrate": 0,
+      "uscite": 807.53,
+      "saldo": -807.53,
+      "accantonato": 0
+    }
+  },
+  "previous": {
+    "month": {
+      "entrate": 2800,
+      "uscite": 1945.16,
+      "saldo": 154.84,
+      "accantonato": 700
+    },
+    "sameMonthLastYear": null
+  },
+  "accounts": [
+    {
+      "account": "Stipendio",
+      "section": "Entrate",
+      "budget": 2800,
+      "actual": 2800,
+      "delta": 0,
+      "pct": 0,
+      "status": "in-linea",
+      "subs": [
+        {
+          "code": "100-001",
+          "label": "Stipendio",
+          "budget": 2800,
+          "actual": 2800,
+          "delta": 0,
+          "status": "in-linea"
+        }
+      ]
+    },
+    {
+      "account": "Casa",
+      "section": "Uscite",
+      "budget": 1350,
+      "actual": 1223.5,
+      "delta": -126.5,
+      "pct": -0.0937037037037037,
+      "status": "spendibile",
+      "subs": [
+        {
+          "code": "100-010",
+          "label": "Affitto",
+          "budget": 850,
+          "actual": 850,
+          "delta": 0,
+          "status": "in-linea"
+        },
+        {
+          "code": "100-011",
+          "label": "Bollette",
+          "budget": 120,
+          "actual": 109.22,
+          "delta": -10.78,
+          "status": "spendibile"
+        },
+        {
+          "code": "100-012",
+          "label": "Alimenti",
+          "budget": 380,
+          "actual": 264.28,
+          "delta": -115.72,
+          "status": "spendibile"
+        }
+      ]
+    },
+    {
+      "account": "Risparmio",
+      "section": "Accantonato",
+      "budget": 400,
+      "actual": 400,
+      "delta": 0,
+      "pct": 0,
+      "status": "in-linea",
+      "subs": [
+        {
+          "code": "100-003",
+          "label": "Risparmio",
+          "budget": 400,
+          "actual": 400,
+          "delta": 0,
+          "status": "in-linea"
+        }
+      ]
+    },
+    {
+      "account": "Tempo Libero",
+      "section": "Uscite",
+      "budget": 160,
+      "actual": 346.31,
+      "delta": 186.31,
+      "pct": 1.1644375,
+      "status": "sforato",
+      "subs": [
+        {
+          "code": "100-014",
+          "label": "Ristorante",
+          "budget": 160,
+          "actual": 346.31,
+          "delta": 186.31,
+          "status": "sforato"
+        }
+      ]
+    },
+    {
+      "account": "Investimenti",
+      "section": "Accantonato",
+      "budget": 300,
+      "actual": 300,
+      "delta": 0,
+      "pct": 0,
+      "status": "in-linea",
+      "subs": [
+        {
+          "code": "100-004",
+          "label": "ETF",
+          "budget": 300,
+          "actual": 300,
+          "delta": 0,
+          "status": "in-linea"
+        }
+      ]
+    },
+    {
+      "account": "Trasporti",
+      "section": "Uscite",
+      "budget": 120,
+      "actual": 0,
+      "delta": -120,
+      "pct": -1,
+      "status": "spendibile",
+      "subs": [
+        {
+          "code": "100-013",
+          "label": "Carburante",
+          "budget": 120,
+          "actual": 0,
+          "delta": -120,
+          "status": "spendibile"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "label": "Ristorante",
+      "account": "Tempo Libero",
+      "section": "Uscite",
+      "budget": 160,
+      "actual": 346.31,
+      "status": "sforato",
+      "amount": 186.31
+    }
+  ],
+  "move": {
+    "avanzo": 246.5,
+    "sforato": 186.31
+  },
+  "spending": {
+    "fixed": 959.22,
+    "variable": 610.59,
+    "perDay": 20.35,
+    "daily": [
+      850,
+      0,
+      30.25,
+      0,
+      18.61,
+      0,
+      38.03,
+      59.04,
+      48.83,
+      0,
+      27.56,
+      41.31,
+      51.69,
+      12.63,
+      109.22,
+      0,
+      0,
+      30.35,
+      0,
+      60.06,
+      0,
+      44.36,
+      0,
+      0,
+      0,
+      52.88,
+      24.4,
+      24.73,
+      0,
+      45.86
+    ],
+    "byWeekday": [
+      {
+        "day": "Lun",
+        "total": 94.69
+      },
+      {
+        "day": "Mar",
+        "total": 30.25
+      },
+      {
+        "day": "Mer",
+        "total": 57.91
+      },
+      {
+        "day": "Gio",
+        "total": 112.8
+      },
+      {
+        "day": "Ven",
+        "total": 136.15
+      },
+      {
+        "day": "Sab",
+        "total": 75.39
+      },
+      {
+        "day": "Dom",
+        "total": 103.4
+      }
+    ],
+    "top": [
+      {
+        "date": "2026-11-20",
+        "label": "Ristorante",
+        "account": "Tempo Libero",
+        "amount": 60.06,
+        "note": "Cena"
+      },
+      {
+        "date": "2026-11-08",
+        "label": "Ristorante",
+        "account": "Tempo Libero",
+        "amount": 59.04,
+        "note": "Cena"
+      },
+      {
+        "date": "2026-11-26",
+        "label": "Ristorante",
+        "account": "Tempo Libero",
+        "amount": 52.88,
+        "note": "Cena"
+      },
+      {
+        "date": "2026-11-13",
+        "label": "Alimenti",
+        "account": "Casa",
+        "amount": 51.69,
+        "note": "Spesa"
+      },
+      {
+        "date": "2026-11-09",
+        "label": "Alimenti",
+        "account": "Casa",
+        "amount": 48.83,
+        "note": "Spesa"
+      },
+      {
+        "date": "2026-11-30",
+        "label": "Ristorante",
+        "account": "Tempo Libero",
+        "amount": 45.86,
+        "note": "Cena"
+      },
+      {
+        "date": "2026-11-22",
+        "label": "Alimenti",
+        "account": "Casa",
+        "amount": 44.36,
+        "note": "Spesa"
+      },
+      {
+        "date": "2026-11-12",
+        "label": "Ristorante",
+        "account": "Tempo Libero",
+        "amount": 41.31,
+        "note": "Cena"
+      },
+      {
+        "date": "2026-11-07",
+        "label": "Ristorante",
+        "account": "Tempo Libero",
+        "amount": 38.03,
+        "note": "Cena"
+      },
+      {
+        "date": "2026-11-18",
+        "label": "Alimenti",
+        "account": "Casa",
+        "amount": 30.35,
+        "note": "Spesa"
+      }
+    ]
+  },
+  "year_": {
+    "months": [
+      "Gen",
+      "Feb",
+      "Mar",
+      "Apr",
+      "Mag",
+      "Giu",
+      "Lug",
+      "Ago",
+      "Set",
+      "Ott",
+      "Nov",
+      "Dic"
+    ],
+    "budget": {
+      "entrate": [
+        2800,
+        2800,
+        2800,
+        2800,
+        2800,
+        2800,
+        2800,
+        2800,
+        2800,
+        2800,
+        2800,
+        2800
+      ],
+      "uscite": [
+        1630,
+        1630,
+        1630,
+        1630,
+        1630,
+        1630,
+        1630,
+        1630,
+        1630,
+        1630,
+        1630,
+        1630
+      ],
+      "accantonato": [
+        700,
+        700,
+        700,
+        700,
+        700,
+        700,
+        700,
+        700,
+        700,
+        700,
+        700,
+        700
+      ],
+      "saldo": [
+        470,
+        470,
+        470,
+        470,
+        470,
+        470,
+        470,
+        470,
+        470,
+        470,
+        470,
+        470
+      ]
+    },
+    "actual": {
+      "entrate": [
+        2800,
+        2800,
+        2800,
+        2800,
+        2800,
+        2800,
+        2800,
+        2800,
+        2800,
+        2800,
+        2800,
+        null
+      ],
+      "uscite": [
+        1551.05,
+        1824.35,
+        1417.93,
+        1591.24,
+        1481.11,
+        1881.17,
+        2033.55,
+        1672.86,
+        1769.3,
+        1945.16,
+        1569.81,
+        null
+      ],
+      "accantonato": [
+        700,
+        700,
+        700,
+        700,
+        700,
+        700,
+        700,
+        700,
+        700,
+        700,
+        700,
+        null
+      ],
+      "saldo": [
+        548.95,
+        275.65,
+        682.07,
+        508.76,
+        618.89,
+        218.83,
+        66.45,
+        427.14,
+        330.7,
+        154.84,
+        530.19,
+        null
+      ]
+    },
+    "usciteByAccount": [
+      {
+        "account": "Casa",
+        "actual": [
+          1359.88,
+          1314.12,
+          1138.53,
+          1258.64,
+          1269.31,
+          1378.04,
+          1428.2,
+          1236.26,
+          1276.16,
+          1421.76,
+          1223.5,
+          null
+        ],
+        "budget": [
+          1350,
+          1350,
+          1350,
+          1350,
+          1350,
+          1350,
+          1350,
+          1350,
+          1350,
+          1350,
+          1350,
+          1350
+        ]
+      },
+      {
+        "account": "Trasporti",
+        "actual": [
+          152.83,
+          190.21,
+          101.63,
+          173.87,
+          115.21,
+          391.34,
+          325.37,
+          188.26,
+          302.26,
+          246.83,
+          0,
+          null
+        ],
+        "budget": [
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120,
+          120
+        ]
+      },
+      {
+        "account": "Tempo Libero",
+        "actual": [
+          38.34,
+          320.02,
+          177.77,
+          158.73,
+          96.59,
+          111.79,
+          279.98,
+          248.34,
+          190.88,
+          276.57,
+          346.31,
+          null
+        ],
+        "budget": [
+          160,
+          160,
+          160,
+          160,
+          160,
+          160,
+          160,
+          160,
+          160,
+          160,
+          160,
+          160
+        ]
+      }
+    ],
+    "outlook": {
+      "entrate": 33600,
+      "uscite": 20367.53,
+      "saldo": 4832.47,
+      "accantonato": 8400
+    },
+    "budgetFY": {
+      "entrate": 33600,
+      "uscite": 19560,
+      "saldo": 5640,
+      "accantonato": 8400
+    }
+  },
+  "goals": [
+    {
+      "label": "Risparmio",
+      "type": "accumulo",
+      "opening": 4000,
+      "goal": 9000,
+      "balance": 8400,
+      "endBalance": 8800,
+      "gap": -200,
+      "done": 4400,
+      "target": 5000
+    },
+    {
+      "label": "Investimenti · ETF",
+      "type": "accumulo",
+      "opening": 2500,
+      "goal": 6000,
+      "balance": 5986.62,
+      "endBalance": 6311.56,
+      "gap": 311.56,
+      "done": 3486.62,
+      "target": 3500
+    }
+  ],
+  "checks": {
+    "unknownCodes": [],
+    "futureMovements": 0
+  }
+}

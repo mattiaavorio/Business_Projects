@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "budget-app": {
+      "type": "stdio",
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": ["node_modules/tsx/dist/cli.mjs", "mcp/server.ts"]
+    }
+  }
+}
